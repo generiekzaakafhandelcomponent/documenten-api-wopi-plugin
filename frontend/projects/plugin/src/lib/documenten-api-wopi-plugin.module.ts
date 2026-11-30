@@ -44,11 +44,22 @@ export class DocumentenApiWopiPluginModule {
     // The case document list renders this plugin's action item through the standard `translate`
     // pipe, so its label needs to live in the global catalog rather than this plugin's own
     // pluginTranslations (which only back the plugin-configuration screen).
-    this.translateService.setTranslation('en', {documentenApiWopi: {editContent: 'Edit content'}}, true);
-    this.translateService.setTranslation(
-      'nl',
-      {documentenApiWopi: {editContent: 'Inhoud bewerken'}},
-      true
-    );
+    //
+    // Register the label only for a language that has actually been loaded (now if one is already
+    // active, and again on every onLangChange). Calling setTranslation for a not-yet-loaded
+    // language pre-creates translations[lang], which makes TranslateService.use(lang) treat the
+    // language as already loaded and skip the HTTP load of the core catalog — leaving the whole UI
+    // showing raw translation keys.
+    const labels: Record<string, string> = {en: 'Edit content', nl: 'Inhoud bewerken'};
+    const registerLabel = (lang: string): void => {
+      if (!lang) return;
+      this.translateService.setTranslation(
+        lang,
+        {documentenApiWopi: {editContent: labels[lang] ?? labels['en']}},
+        true
+      );
+    };
+    this.translateService.onLangChange.subscribe(event => registerLabel(event.lang));
+    registerLabel(this.translateService.currentLang);
   }
 }

@@ -2,7 +2,7 @@
 
 Overzicht van wijzigingen per versie van de GZAC plugin-template.
 
-## 1.1.2
+## 1.1.1
 
 - Het extensiepunt voor document-acties wordt nu aangesproken via `DOCUMENT_ACTION_ITEM_TOKEN`
   uit `@valtimo/zgw` (voorheen `DOCUMENT_ACTION_ITEM`), waardoor de frontend de
