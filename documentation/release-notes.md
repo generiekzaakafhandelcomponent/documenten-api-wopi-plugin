@@ -5,7 +5,7 @@ Overzicht van wijzigingen per versie van de GZAC plugin-template.
 ## 1.1.1
 
 - Het extensiepunt voor document-acties wordt nu aangesproken via `DOCUMENT_ACTION_ITEM_TOKEN`
-  uit `@valtimo/zgw` (voorheen `DOCUMENT_ACTION_ITEM`), waardoor de frontend de
+  uit `@valtimo/zgw` (voorheen `DOCUMENT_ACTION_ITEM`), waardoor de
   "Inhoud bewerken" actie correct wordt geregistreerd.
 - De `@valtimo/*` afhankelijkheden zijn opgehoogd van 13.48.0 naar 13.53.0 — de versie waarin het
   generieke extensiepunt voor document-acties en `ActionItem.hidden$` beschikbaar zijn.
