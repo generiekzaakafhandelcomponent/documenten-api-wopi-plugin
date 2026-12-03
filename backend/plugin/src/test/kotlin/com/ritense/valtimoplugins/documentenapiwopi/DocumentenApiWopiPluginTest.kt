@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.documentenapiwopi
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.authorization.AuthorizationService
 import com.ritense.authorization.request.EntityAuthorizationRequest
 import com.ritense.catalogiapi.service.CatalogiService
@@ -41,6 +40,7 @@ import org.mockito.kotlin.verify
 import org.mockito.kotlin.verifyNoInteractions
 import org.mockito.kotlin.whenever
 import org.springframework.security.access.AccessDeniedException
+import tools.jackson.databind.ObjectMapper
 import java.net.URI
 import java.util.UUID
 import kotlin.test.Test
