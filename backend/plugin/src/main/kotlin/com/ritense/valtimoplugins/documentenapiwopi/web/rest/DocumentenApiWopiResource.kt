@@ -16,12 +16,12 @@
 
 package com.ritense.valtimoplugins.documentenapiwopi.web.rest
 
-import com.ritense.valtimoplugins.documentenapiwopi.service.DocumentenApiWopiService
-import com.ritense.valtimoplugins.documentenapiwopi.web.rest.dto.WopiHostPageResponse
 import com.ritense.logging.LoggableResource
 import com.ritense.plugin.domain.PluginConfiguration
 import com.ritense.valtimo.contract.annotation.SkipComponentScan
 import com.ritense.valtimo.contract.domain.ValtimoMediaType.APPLICATION_JSON_UTF8_VALUE
+import com.ritense.valtimoplugins.documentenapiwopi.service.DocumentenApiWopiService
+import com.ritense.valtimoplugins.documentenapiwopi.web.rest.dto.WopiHostPageResponse
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
@@ -33,18 +33,19 @@ import java.util.UUID
 @SkipComponentScan
 @RequestMapping("/api", produces = [APPLICATION_JSON_UTF8_VALUE])
 class DocumentenApiWopiResource(
-    private val documentenApiWopiService: DocumentenApiWopiService
+    private val documentenApiWopiService: DocumentenApiWopiService,
 ) {
     @GetMapping("/v1/documenten-api-wopi/configuration-exists/{documentenApiConfigurationId}")
     fun isWopiConfigured(
         @PathVariable documentenApiConfigurationId: String,
-    ): ResponseEntity<Boolean> {
-        return ResponseEntity.ok(
-            documentenApiWopiService.isWopiConfigured(documentenApiConfigurationId)
+    ): ResponseEntity<Boolean> =
+        ResponseEntity.ok(
+            documentenApiWopiService.isWopiConfigured(documentenApiConfigurationId),
         )
-    }
 
-    @GetMapping("/v1/documenten-api-wopi/{documentenApiConfigurationId}/case-document/{caseDocumentId}/wopi-host-page/{documentId}")
+    @GetMapping(
+        "/v1/documenten-api-wopi/{documentenApiConfigurationId}/case-document/{caseDocumentId}/wopi-host-page/{documentId}",
+    )
     fun getWopiHostPage(
         @PathVariable @LoggableResource(resourceType = PluginConfiguration::class) documentenApiConfigurationId: String,
         @PathVariable caseDocumentId: UUID,
@@ -52,7 +53,12 @@ class DocumentenApiWopiResource(
     ): ResponseEntity<WopiHostPageResponse> {
         // the browser must navigate to this URL directly rather than us fetching and relaying its HTML,
         // so that markup returned by the WOPI host renders under its own origin, not ours
-        val wopiHostPageUrl = documentenApiWopiService.getWopiHostPageUrl(documentenApiConfigurationId, documentId, caseDocumentId)
+        val wopiHostPageUrl =
+            documentenApiWopiService.getWopiHostPageUrl(
+                documentenApiConfigurationId,
+                documentId,
+                caseDocumentId,
+            )
 
         return ResponseEntity.ok(WopiHostPageResponse(wopiHostPageUrl.toString()))
     }

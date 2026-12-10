@@ -56,7 +56,8 @@ dependencies {
     compileOnly("org.springframework.boot:spring-boot-starter-security")
     compileOnly("org.springframework.boot:spring-boot-starter-data-jpa")
     compileOnly("org.springframework:spring-webflux")
-    compileOnly("com.fasterxml.jackson.dataformat:jackson-dataformat-xml")
+    // No longer provided by Valtimo core
+    implementation("tools.jackson.dataformat:jackson-dataformat-xml")
 
     compileOnly("io.github.oshai:kotlin-logging:$kotlinLoggingVersion")
 
