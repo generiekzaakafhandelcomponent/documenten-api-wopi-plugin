@@ -8,7 +8,7 @@ bewerken van documenten in de web-browser.
 This repository includes a preconfigured development environment (Valtimo, the CG-DMF DRC and Collabora Online as the
 WOPI client) so the plugin can be tested without any manual setup.
 
-Prerequisites: Java 21, Node.js >= 20, Docker & Docker Compose.
+Prerequisites: Java 21, Node.js >= 22, Docker & Docker Compose.
 
 ```shell
 ./gradlew :backend:app:composeUp

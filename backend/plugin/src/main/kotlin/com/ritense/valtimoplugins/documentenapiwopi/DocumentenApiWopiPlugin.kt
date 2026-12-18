@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.documentenapiwopi
 
-import com.fasterxml.jackson.databind.JsonNode
 import com.ritense.authorization.AuthorizationContext
 import com.ritense.authorization.AuthorizationService
 import com.ritense.authorization.request.EntityAuthorizationRequest
@@ -27,12 +26,14 @@ import com.ritense.documentenapi.authorization.ZgwDocumentActionProvider
 import com.ritense.plugin.annotation.Plugin
 import com.ritense.plugin.annotation.PluginProperty
 import com.ritense.plugin.service.PluginService
+import com.ritense.valtimo.contract.json.textOrNull
 import com.ritense.valtimo.contract.validation.Url
 import com.ritense.valtimoplugins.documentenapiwopi.DocumentenApiWopiPlugin.Companion.PLUGIN_KEY
 import com.ritense.valtimoplugins.documentenapiwopi.client.WopiClient
 import com.ritense.valtimoplugins.documentenapiwopi.domain.WopiAccessToken
 import com.ritense.valtimoplugins.documentenapiwopi.domain.WopiDiscovery
 import io.github.oshai.kotlinlogging.KotlinLogging
+import tools.jackson.databind.JsonNode
 import java.net.URI
 import java.util.UUID
 
@@ -144,7 +145,7 @@ class DocumentenApiWopiPlugin(
         fun findConfigurationByDocumentenApiConfiguration(documentenApiConfigurationId: String) =
             { properties: JsonNode ->
                 // a config missing this property should just not match, not blow up the check for every other config
-                documentenApiConfigurationId == properties[DOCUMENTEN_API_CONFIGURATION_ID]?.textValue()
+                documentenApiConfigurationId == properties[DOCUMENTEN_API_CONFIGURATION_ID]?.textOrNull()
             }
     }
 }

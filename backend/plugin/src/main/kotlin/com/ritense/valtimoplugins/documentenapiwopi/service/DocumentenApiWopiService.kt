@@ -16,9 +16,9 @@
 
 package com.ritense.valtimoplugins.documentenapiwopi.service
 
-import com.ritense.valtimoplugins.documentenapiwopi.DocumentenApiWopiPlugin
 import com.ritense.plugin.service.PluginService
 import com.ritense.valtimo.contract.annotation.SkipComponentScan
+import com.ritense.valtimoplugins.documentenapiwopi.DocumentenApiWopiPlugin
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import java.net.URI
@@ -30,24 +30,29 @@ import java.util.UUID
 class DocumentenApiWopiService(
     private val pluginService: PluginService,
 ) {
-    fun getWopiHostPageUrl(documentenApiConfigurationId: String, documentId: String, caseDocumentId: UUID?): URI {
+    fun getWopiHostPageUrl(
+        documentenApiConfigurationId: String,
+        documentId: String,
+        caseDocumentId: UUID?,
+    ): URI {
         val wopiPlugin = getDocumentenApiWopiPlugin(documentenApiConfigurationId)
         return wopiPlugin.getWopiHostPageUrl(documentId, caseDocumentId)
     }
 
-    fun isWopiConfigured(documentenApiConfigurationId: String): Boolean {
-        return pluginService.findPluginConfigurations(
-            DocumentenApiWopiPlugin::class.java,
-            DocumentenApiWopiPlugin.findConfigurationByDocumentenApiConfiguration(documentenApiConfigurationId)
-        ).isNotEmpty()
-    }
+    fun isWopiConfigured(documentenApiConfigurationId: String): Boolean =
+        pluginService
+            .findPluginConfigurations(
+                DocumentenApiWopiPlugin::class.java,
+                DocumentenApiWopiPlugin.findConfigurationByDocumentenApiConfiguration(documentenApiConfigurationId),
+            ).isNotEmpty()
 
-    private fun getDocumentenApiWopiPlugin(documentenApiConfigurationId: String): DocumentenApiWopiPlugin {
-        return checkNotNull(
+    private fun getDocumentenApiWopiPlugin(documentenApiConfigurationId: String): DocumentenApiWopiPlugin =
+        checkNotNull(
             pluginService.createInstance(
                 DocumentenApiWopiPlugin::class.java,
-                DocumentenApiWopiPlugin.findConfigurationByDocumentenApiConfiguration(documentenApiConfigurationId)
-            )
-        ) { "Could not create instance of ${DocumentenApiWopiPlugin::class.simpleName} based on documenten API configuration ID: $documentenApiConfigurationId" }
-    }
+                DocumentenApiWopiPlugin.findConfigurationByDocumentenApiConfiguration(documentenApiConfigurationId),
+            ),
+        ) {
+            "Could not create instance of ${DocumentenApiWopiPlugin::class.simpleName} based on documenten API configuration ID: $documentenApiConfigurationId"
+        }
 }

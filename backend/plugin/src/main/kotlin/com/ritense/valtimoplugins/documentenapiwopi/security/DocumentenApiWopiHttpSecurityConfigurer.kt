@@ -20,16 +20,19 @@ import com.ritense.valtimo.contract.security.config.HttpConfigurerConfigurationE
 import com.ritense.valtimo.contract.security.config.HttpSecurityConfigurer
 import org.springframework.http.HttpMethod.GET
 import org.springframework.security.config.annotation.web.builders.HttpSecurity
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher.antMatcher
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher.pathPattern
 
 class DocumentenApiWopiHttpSecurityConfigurer : HttpSecurityConfigurer {
-
     override fun configure(http: HttpSecurity) {
         try {
             http.authorizeHttpRequests { requests ->
                 requests
-                    .requestMatchers(antMatcher(GET, "/api/v1/documenten-api-wopi/configuration-exists/*")).authenticated()
-                    .requestMatchers(antMatcher(GET, "/api/v1/documenten-api-wopi/*/case-document/*/wopi-host-page/*")).authenticated()
+                    .requestMatchers(
+                        pathPattern(GET, "/api/v1/documenten-api-wopi/configuration-exists/*"),
+                    ).authenticated()
+                    .requestMatchers(
+                        pathPattern(GET, "/api/v1/documenten-api-wopi/*/case-document/*/wopi-host-page/*"),
+                    ).authenticated()
             }
         } catch (e: Exception) {
             throw HttpConfigurerConfigurationException(e)

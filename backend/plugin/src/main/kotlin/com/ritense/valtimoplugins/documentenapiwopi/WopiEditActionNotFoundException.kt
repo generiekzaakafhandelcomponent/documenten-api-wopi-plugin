@@ -16,8 +16,8 @@
 
 package com.ritense.valtimoplugins.documentenapiwopi
 
-import org.zalando.problem.AbstractThrowableProblem
-import org.zalando.problem.Status
+import com.ritense.valtimo.contract.web.rest.error.ProblemException
+import org.springframework.http.HttpStatus
 
 /**
  * Thrown when WOPI discovery has no edit action for the document's file extension. Maps to HTTP 404, since from a
@@ -25,14 +25,8 @@ import org.zalando.problem.Status
  */
 class WopiEditActionNotFoundException(
     message: String,
-) : AbstractThrowableProblem(
-        DEFAULT_TYPE,
+) : ProblemException(
+        null,
         message,
-        Status.NOT_FOUND,
-        null,
-        null,
-        null,
-        null,
-    ) {
-    override fun getCause() = null
-}
+        HttpStatus.NOT_FOUND,
+    )

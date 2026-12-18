@@ -16,4 +16,6 @@
 
 package com.ritense.valtimoplugins.documentenapiwopi.web.rest.dto
 
-data class WopiHostPageResponse(val url: String)
+data class WopiHostPageResponse(
+    val url: String,
+)
